@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ladrapp | Cuidalos hoy, encontralos siempre</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Atma:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <img src="logo.jpeg" alt="Logo Ladrapp" class="logo" />
+    <nav>
+      <button class="nav-btn" data-section="inicio">Inicio</button>
+      <button class="nav-btn" data-section="perdidos">Perros Perdidos</button>
+      <button class="nav-btn" data-section="adopcion">Adopción</button>
+      <button class="nav-btn" data-section="collar">Collar GPS</button>
+      <button class="nav-btn" data-section="contacto">Contacto</button>
+    </nav>
+  </header>
+
+  <!-- INICIO -->
+  <section id="inicio" class="seccion visible">
+    <div class="hero">
+      <img src="logo.jpeg" alt="Logo Ladrapp" class="hero-logo" />
+      <h1>Bienvenido a Ladrapp</h1>
+      <p>“Cuidalos hoy, encontralos siempre”</p>
+      <p class="intro-text">
+        En Ladrapp trabajamos para facilitar la búsqueda y el reencuentro de perros perdidos, 
+        promover la adopción responsable y ofrecer soluciones tecnológicas para cuidar a tus mascotas.
+      </p>
+    </div>
+    <div class="inicio-contacto">
+      <button class="contactar-btn" id="btn-ir-contacto">📩 Contactar</button>
+    </div>
+  </section>
+
+  <!-- PERROS PERDIDOS -->
+  <section id="perdidos" class="seccion">
+    <h2>🐾 Perros Perdidos</h2>
+    <button id="btn-publicar-perdido" class="publicar-btn">📢 Publicar perro perdido</button>
+    <div id="lista-perdidos" class="contenido-dinamico"></div>
+  </section>
+
+  <!-- ADOPCIÓN -->
+  <section id="adopcion" class="seccion">
+    <h2>🏡 Perros en Adopción</h2>
+    <button id="btn-publicar-adopcion" class="publicar-btn">🐕 Publicar perro en adopción</button>
+    <div id="lista-adopcion" class="contenido-dinamico"></div>
+  </section>
+
+  <!-- COLLAR GPS -->
+  <section id="collar" class="seccion">
+    <h2>📍 Collar GPS LadraTag</h2>
+    <div class="collar-info">
+      <img src="collar.png" alt="Collar GPS LadraTag" class="collar-img">
+      <p>Monitorea la ubicación de tu mascota en tiempo real desde tu celular.</p>
+      <h3>Precio: $25.000 ARS</h3>
+      <button id="btn-contactar" class="contactar-btn">🛒 Comprar</button>
+    </div>
+
+    <div id="formulario-compra" class="formulario-compra oculto">
+      <h3>Comprar Collar GPS LadraTag 🛒</h3>
+      <form id="form-compra">
+        <input type="text" id="nombre" placeholder="Nombre completo" required>
+        <input type="email" id="email" placeholder="Correo electrónico" required>
+        <input type="text" id="direccion" placeholder="Dirección de envío" required>
+        <input type="text" id="ciudad" placeholder="Ciudad / Provincia" required>
+
+        <label for="envio">Método de envío:</label>
+        <select id="envio" required>
+          <option value="domicilio">Envío a domicilio</option>
+          <option value="retiro">Retiro en punto de entrega</option>
+        </select>
+
+        <label for="cantidad">Cantidad:</label>
+        <input type="number" id="cantidad" min="1" max="5" value="1" required>
+
+        <label for="pago">Método de pago:</label>
+        <select id="pago" required>
+          <option value="">Seleccionar</option>
+          <option value="tarjeta">Tarjeta de crédito / débito</option>
+          <option value="transferencia">Transferencia bancaria</option>
+        </select>
+
+        <div id="pago-detalles"></div>
+
+        <p class="precio-final">💰 Total: $<span id="precio-total">25.000</span> ARS</p>
+        <button type="submit">Confirmar compra</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="seccion">
+    <h2>📬 Contacto</h2>
+    <p>¿Tenés dudas o querés más información? Enviá tu mensaje y te responderemos pronto 🐕</p>
+    <form id="form-contacto" class="formulario-contacto">
+      <input type="text" id="nombre-contacto" placeholder="Tu nombre" required>
+      <input type="email" id="email-contacto" placeholder="Tu correo electrónico" required>
+      <textarea id="mensaje-contacto" rows="5" placeholder="Escribí tu mensaje aquí..." required></textarea>
+      <button type="submit" class="contactar-btn">Enviar mensaje</button>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 Ladrapp | “Cuidalos hoy, encontralos siempre”</p>
+    <p>
+      <a href="#">Instagram</a> |
+      <a href="#">Facebook</a> |
+      <a href="#">TikTok</a>
+    </p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
